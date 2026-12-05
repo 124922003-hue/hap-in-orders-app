@@ -1,0 +1,19 @@
+{
+  "background_color": "#ff7f00",
+  "description": "Healthy Executive Catering &amp; Post-Workout Cold-Pressed Juice Bandung. Rancang kemasan bento eco-bagasse 4 sekat Anda secara interaktif.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "HAP.in Catering Bandung",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "HAP.in",
+  "start_url": "/",
+  "theme_color": "#009b97",
+  "id": "/?source=pwa",
+  "lang": "id",
+  "categories": [
+    "food",
+    "health",
+    "lifestyle"
+  ]
+}
