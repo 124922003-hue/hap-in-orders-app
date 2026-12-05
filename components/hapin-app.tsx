@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   MapPin,
@@ -881,72 +883,23 @@ const getNext7Days = () => {
 // ============================================================================
 // 7. KOMPONEN LOGO RESMI HAP.IN (MANGKUK ORANYE TERSENYUM + PIN HIJAU + UAP)
 // ============================================================================
-const HapinLogo = ({ size = 'md' }) => {
-  const dims = size === 'lg' ? 'w-14 h-14' : size === 'sm' ? 'w-9 h-9' : 'w-12 h-12';
+const HapinLogo = ({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) => {
+  const dims = size === 'lg' ? 'h-20' : size === 'sm' ? 'h-14' : 'h-14 sm:h-16';
   return (
     <div className="inline-flex items-center gap-3 select-none">
-      <div className={`${dims} relative flex-shrink-0`}>
-        <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Uap Makanan Hangat (Kiri & Kanan) */}
-          <path
-            d="M28 34C25 28 31 23 28 17"
-            stroke="#F97316"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M72 34C75 28 69 23 72 17"
-            stroke="#F97316"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-          {/* Pin Lokasi Hijau di Atas Mangkuk */}
-          <path
-            d="M50 8C40.6 8 33 15.6 33 25C33 36.8 50 51 50 51C50 51 67 36.8 67 25C67 15.6 59.4 8 50 8Z"
-            fill="#16A34A"
-          />
-          <circle cx="50" cy="24.5" r="6.5" fill="#FFFFFF" />
-          <circle cx="50" cy="24.5" r="3" fill="#22C55E" />
-
-          {/* Mangkuk Oranye Tersenyum */}
-          <path
-            d="M14 52H86C86 73 70 86 50 86C30 86 14 73 14 52Z"
-            fill="url(#hapinBowlGrad)"
-          />
-          {/* Bibir Atas Mangkuk */}
-          <rect x="11" y="48" width="78" height="6" rx="3" fill="#EA580C" />
-
-          {/* Wajah Tersenyum di Mangkuk */}
-          <circle cx="37" cy="64" r="3" fill="#FFFFFF" />
-          <circle cx="63" cy="64" r="3" fill="#FFFFFF" />
-          <path
-            d="M41 69C43.5 73.5 56.5 73.5 59 69"
-            stroke="#FFFFFF"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-
-          {/* Alas Mangkuk */}
-          <path d="M35 86H65L62 92H38L35 86Z" fill="#C2410C" />
-
-          <defs>
-            <linearGradient id="hapinBowlGrad" x1="14" y1="50" x2="86" y2="86" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#FB923C" />
-              <stop offset="1" stopColor="#EA580C" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <div>
-        <div className="flex items-baseline gap-1">
-          <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-            HAP<span className="text-orange-500">.in</span>
-          </span>
-          <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-            Bandung
-          </span>
-        </div>
-        <p className="text-xs font-extrabold text-orange-600 italic leading-tight mt-0.5">
+      <img
+        src="/images/hapin-logo.png"
+        alt="HAP.in"
+        width={221}
+        height={240}
+        className={`${dims} w-auto flex-shrink-0`}
+        draggable={false}
+      />
+      <div className="hidden sm:block border-l border-slate-200 pl-3">
+        <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+          Bandung
+        </span>
+        <p className="text-xs font-extrabold text-orange-600 italic leading-tight mt-1">
           Always Remembered
         </p>
         <p className="text-[11px] font-medium text-slate-500 leading-tight">
@@ -1856,7 +1809,7 @@ export default function App() {
           <HapinLogo size="md" />
 
           {/* Navigasi Cepat Halaman */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+          <nav className="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-600">
             <a href="#planner" className="hover:text-orange-600 transition-colors">
               Jadwal &amp; Wadah 4 Sekat
             </a>
